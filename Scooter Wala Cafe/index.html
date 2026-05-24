@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Scooter Wala Cafe: 24/7 luxury cafe in Jagamara offering gourmet sandwiches, pizzas, coffees and a welcoming LGBTQ+ friendly atmosphere.">
+    <meta name="theme-color" content="#0d0b0a">
+    <title>24*7 Cafe | Scooter Wala Cafe</title>
+    <!-- Luxury Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #0d0b0a;
+            --bg-glass: rgba(21, 18, 16, 0.65);
+            --gold-accent: #C5A880;
+            --gold-bright: #D4AF37;
+            --text-light: #F2EBE5;
+            --text-muted: #A39891;
+            --border-gold: 1px solid rgba(197, 168, 128, 0.25);
+            --transition-smooth: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            /* The New Deep, Cinematic Fixed Background */
+            background-color: var(--bg-dark);
+            background-image: 
+                linear-gradient(to bottom, rgba(13, 11, 10, 0.92), rgba(13, 11, 10, 0.95)), 
+                url('https://images.unsplash.com/photo-1511920170033-f8396924c348?q=80&w=2000&auto=format&fit=crop');
+            background-attachment: fixed;
+            background-size: cover;
+            background-position: center;
+            
+            color: var(--text-light);
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4, h5, .serif {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 400;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* --- Navbar --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(to bottom, rgba(13, 11, 10, 0.95), transparent);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255,255,255,0.03);
+            transition: background 0.3s ease;
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            color: var(--gold-bright);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            transition: var(--transition-smooth);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--gold-accent);
+            transition: var(--transition-smooth);
+        }
+
+        .nav-links a:hover {
+            color: var(--text-light);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-toggle {
+            display: none;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+            gap: 6px;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-width: 48px;
+        }
+
+        .nav-toggle span {
+            width: 28px;
+            height: 2px;
+            background: var(--text-light);
+            display: block;
+            border-radius: 1px;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        .nav-links.active {
+            display: flex;
+        }
+
+        nav.scrolled {
+            background: rgba(13, 11, 10, 0.98);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+        }
+
+        .section-identity {
+            padding-bottom: 2rem;
+        }
+
+        .section-header-tight {
+            margin-bottom: 3rem;
+        }
+
+        /* --- Hero Section --- */
+        #hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 5%;
+        }
+
+        .hero-subtitle {
+            color: var(--gold-accent);
+            font-size: 1rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            font-weight: 300;
+        }
+
+        .hero-title {
+            font-size: clamp(3.5rem, 8vw, 6rem);
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            letter-spacing: 1px;
+            color: #fff;
+            text-shadow: 0px 10px 30px rgba(0,0,0,0.8);
+        }
+
+        .hero-title i {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            color: var(--gold-bright);
+            font-weight: 300;
+        }
+
+        .hero-details {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            max-width: 500px;
+            margin: 0 auto 3rem auto;
+            font-weight: 300;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            background: transparent;
+            border: 1px solid var(--gold-accent);
+            color: var(--text-light);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(5px);
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--gold-accent);
+            z-index: -1;
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.4s ease-in-out;
+        }
+
+        .btn:hover::before {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        .btn:hover {
+            color: var(--bg-dark);
+            font-weight: 500;
+            border-color: var(--gold-accent);
+        }
+
+        .btn-solid {
+            background: var(--gold-accent);
+            color: var(--bg-dark);
+            font-weight: 500;
+        }
+
+        .btn-solid::before {
+            background: #fff;
+        }
+
+        /* --- Sections Global --- */
+        section {
+            padding: 8rem 5%;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .section-header p {
+            color: var(--gold-accent);
+            font-size: 0.85rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header h2 {
+            font-size: 3rem;
+            color: var(--text-light);
+        }
+
+        .divider {
+            width: 40px;
+            height: 1px;
+            background-color: var(--gold-accent);
+            margin: 1.5rem auto 0 auto;
+        }
+
+        /* --- Pride Elegance --- */
+        .pride-luxury {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--bg-glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 3rem;
+            text-align: center;
+            position: relative;
+            border: 1px solid rgba(255,255,255,0.05);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .pride-luxury::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 2px;
+            background: linear-gradient(90deg, #e40303, #ff8c00, #ffed00, #008026, #004dff, #750787);
+        }
+
+        .pride-luxury h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--text-light);
+        }
+
+        .pride-luxury p {
+            color: var(--text-muted);
+            font-weight: 300;
+            margin-bottom: 1.5rem;
+        }
+
+        .badge-chic {
+            display: inline-block;
+            border: 1px solid var(--gold-accent);
+            color: var(--gold-accent);
+            padding: 0.4rem 1.2rem;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* --- Menu Highlights --- */
+        .menu-highlights {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 6rem;
+        }
+
+        .highlight-card {
+            background: var(--bg-glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: var(--border-gold);
+            padding: 1rem;
+            transition: var(--transition-smooth);
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .highlight-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold-bright);
+            background: rgba(25, 22, 20, 0.85);
+        }
+
+        .hl-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            margin-bottom: 1.5rem;
+            filter: brightness(0.9);
+            transition: var(--transition-smooth);
+        }
+
+        .highlight-card:hover .hl-img {
+            filter: brightness(1.1);
+        }
+
+        .hl-title {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .hl-price {
+            color: var(--gold-accent);
+            font-weight: 500;
+            font-size: 1.1rem;
+        }
+
+        /* --- Full Fine-Dining Menu --- */
+        .fine-menu-wrapper {
+            background: var(--bg-glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.05);
+            padding: 4rem;
+            max-width: 1100px;
+            margin: 0 auto;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+
+        .menu-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem 6rem;
+        }
+
+        .menu-category {
+            margin-bottom: 3rem;
+        }
+
+        .menu-category h3 {
+            font-size: 1.8rem;
+            color: var(--gold-accent);
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-bottom: 1px solid rgba(197, 168, 128, 0.2);
+            padding-bottom: 0.5rem;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: baseline;
+            margin-bottom: 1rem;
+        }
+
+        .m-name {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 400;
+            font-size: 0.95rem;
+            color: var(--text-light);
+            letter-spacing: 0.5px;
+        }
+
+        .m-dots {
+            flex-grow: 1;
+            border-bottom: 1px dotted rgba(197, 168, 128, 0.4);
+            margin: 0 10px;
+            position: relative;
+            top: -4px;
+        }
+
+        .m-price {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--gold-bright);
+            font-weight: 400;
+            font-size: 0.95rem;
+        }
+
+        .m-desc {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: -0.3rem;
+            margin-bottom: 1.2rem;
+            font-style: italic;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .tag {
+            font-size: 0.6rem;
+            border: 1px solid;
+            padding: 1px 4px;
+            border-radius: 2px;
+            margin-left: 6px;
+            vertical-align: middle;
+        }
+        .tag-v { color: #2ecc71; border-color: #2ecc71; }
+        .tag-nv { color: #e74c3c; border-color: #e74c3c; }
+
+        /* --- Visuals (Gallery) --- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            height: 350px;
+            overflow: hidden;
+            position: relative;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+            filter: grayscale(20%) contrast(1.1);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+            filter: grayscale(0%);
+        }
+
+        /* --- Footer & Visit --- */
+        #visit {
+            background: linear-gradient(to top, rgba(13, 11, 10, 1), rgba(13, 11, 10, 0.6));
+            padding: 6rem 5%;
+            text-align: center;
+        }
+
+        .visit-details {
+            max-width: 600px;
+            margin: 0 auto 3rem auto;
+            font-size: 1rem;
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+
+        .visit-details h4 {
+            font-size: 1.5rem;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            margin-top: 2rem;
+        }
+
+        .visit-details a {
+            color: var(--gold-accent);
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            background: #0d0b0a;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .menu-columns { grid-template-columns: 1fr; gap: 2rem; }
+            .fine-menu-wrapper { padding: 2rem; }
+            .nav-toggle { display: flex; }
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: calc(100% + 1rem);
+                right: 5%;
+                background: rgba(13, 11, 10, 0.96);
+                backdrop-filter: blur(16px);
+                -webkit-backdrop-filter: blur(16px);
+                flex-direction: column;
+                gap: 0;
+                width: min(240px, calc(100% - 3rem));
+                padding: 1rem 1.25rem;
+                border-radius: 18px;
+                border: 1px solid rgba(255,255,255,0.08);
+                box-shadow: 0 25px 60px rgba(0,0,0,0.35);
+            }
+
+            .nav-links a {
+                padding: 0.85rem 0;
+                border-bottom: 1px solid rgba(255,255,255,0.06);
+            }
+
+            .nav-links a:last-child {
+                border-bottom: none;
+            }
+
+            .nav-links a::after {
+                display: none;
+            }
+        }
+        @media (max-width: 768px) {
+            .hero-title { font-size: 3.5rem; }
+            section { padding: 5rem 5%; }
+            .gallery-item { height: 280px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav aria-label="Primary navigation">
+        <div class="logo">24*7 Cafe</div>
+        <button class="nav-toggle" aria-controls="primary-navigation" aria-expanded="false" aria-label="Toggle menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <div class="nav-links" id="primary-navigation">
+            <a href="#menu">The Menu</a>
+            <a href="#gallery">Atmosphere</a>
+            <a href="#visit">Reservations & Visit</a>
+        </div>
+    </nav>
+
+    <!-- Cinematic Hero Section -->
+    <header id="hero">
+        <p class="hero-subtitle">Est. in Jagamara</p>
+        <h1 class="hero-title">Scooter Wala <i>Cafe</i></h1>
+        <p class="hero-details">
+            An oasis of taste, open 24 hours a day.<br>
+            By BK Group • Bhubaneswar, Odisha
+        </p>
+        
+        <div class="btn-group">
+            <a href="#menu" class="btn btn-solid">View Menu</a>
+            <a href="https://wa.me/917008683223" target="_blank" rel="noopener noreferrer" class="btn">Order via WhatsApp</a>
+        </div>
+    </header>
+
+    <!-- Pride / Identity (Luxury Adaptation) -->
+        <section id="identity" class="section-identity">
+        <div class="pride-luxury">
+            <h3 class="serif">A Welcoming Space</h3>
+            <p>Elegance knows no boundaries. We are a proudly LGBTQ+ friendly establishment, welcoming everyone to stay, savor, and belong.</p>
+            <div class="badge-chic">Women-Owned Business</div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu">
+        <div class="section-header">
+            <p>Culinary Excellence</p>
+            <h2>Our Signatures</h2>
+            <div class="divider"></div>
+        </div>
+
+        <!-- Highlights -->
+        <div class="menu-highlights">
+            <div class="highlight-card">
+                <img loading="lazy" src="https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcRq9Hfz65xo_Ayev3XMzezO9voten5iQbOTl7UgTTA4-fjTRzotFBVVhfMYQuTXqLtbr5xTOSSCNlNGMrI" class="hl-img" alt="White Sauce Pasta">
+                <h3 class="hl-title serif">White Sauce Pasta</h3>
+                <div class="hl-price">₹100</div>
+            </div>
+            <div class="highlight-card">
+                <img loading="lazy" src="https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcQkXtF-xA_0O_huSLs0QfkOSoEtw9mMy0Yki3I1ZRISydke2lEMDtJBYk31NfSChJG2Vf9s5Jo936jIL38" class="hl-img" alt="Bahubali Sandwich">
+                <h3 class="hl-title serif">Bahubali Sandwich</h3>
+                <div class="hl-price">₹175</div>
+            </div>
+            <div class="highlight-card">
+                <img loading="lazy" src="https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcQ1iqnCCJT6mIW8TCPSRyhBvX0HPalOg5P-7GxSivFt_bKLfP2QIuWPQwJKF8jkAH5VBVmcIqImV4TiAXE" class="hl-img" alt="Crispy Chicken Burger">
+                <h3 class="hl-title serif">Crispy Chicken Burger</h3>
+                <div class="hl-price">₹85</div>
+            </div>
+        </div>
+
+        <!-- Full Fine-Dining Layout -->
+        <div class="fine-menu-wrapper">
+            <div class="section-header section-header-tight">
+                <h2>The Grand Menu</h2>
+                <div class="divider"></div>
+            </div>
+
+            <div class="menu-columns">
+                <!-- Left Column -->
+                <div>
+                    <!-- Sandwiches -->
+                    <div class="menu-category">
+                        <h3>Gourmet Sandwiches</h3>
+                        <div class="menu-item"><span class="m-name">Sweet Corn <span class="tag tag-v">V</span></span><span class="m-dots"></span><span class="m-price">₹60</span></div>
+                        <div class="menu-item"><span class="m-name">Cheesy Veggie <span class="tag tag-v">V</span></span><span class="m-dots"></span><span class="m-price">₹75</span></div>
+                        <div class="menu-item"><span class="m-name">Paneer Club <span class="tag tag-v">V</span></span><span class="m-dots"></span><span class="m-price">₹120</span></div>
+                        <div class="menu-item"><span class="m-name">Bahubali Veg <span class="tag tag-v">V</span></span><span class="m-dots"></span><span class="m-price">₹175</span></div>
+                        <span class="m-desc">A towering assortment of fresh vegetables and bold flavors.</span>
+                        <div class="menu-item"><span class="m-name">Chicken <span class="tag tag-nv">NV</span></span><span class="m-dots"></span><span class="m-price">₹85</span></div>
+                        <div class="menu-item"><span class="m-name">Tandoori Chicken <span class="tag tag-nv">NV</span></span><span class="m-dots"></span><span class="m-price">₹105</span></div>
+                        <div class="menu-item"><span class="m-name">Bahubali Non-Veg <span class="tag tag-nv">NV</span></span><span class="m-dots"></span><span class="m-price">₹200</span></div>
+                    </div>
+
+                    <!-- Burgers & Wraps -->
+                    <div class="menu-category">
+                        <h3>Burgers & Wraps</h3>
+                        <div class="menu-item"><span class="m-name">Crispy Aloo Tikki</span><span class="m-dots"></span><span class="m-price">₹50</span></div>
+                        <div class="menu-item"><span class="m-name">Peri Peri Veg</span><span class="m-dots"></span><span class="m-price">₹60</span></div>
+                        <div class="menu-item"><span class="m-name">Deluxe Veg Burger</span><span class="m-dots"></span><span class="m-price">₹130</span></div>
+                        <div class="menu-item"><span class="m-name">Crispy Chicken Burger</span><span class="m-dots"></span><span class="m-price">₹85</span></div>
+                        <div class="menu-item"><span class="m-name">Double Down Chicken</span><span class="m-dots"></span><span class="m-price">₹225</span></div>
+                        <span class="m-desc">Pure indulgence for the meat connoisseur.</span>
+                        <div class="menu-item"><span class="m-name">Crispy Paneer Wrap</span><span class="m-dots"></span><span class="m-price">₹100</span></div>
+                        <div class="menu-item"><span class="m-name">Crispy Chicken Wrap</span><span class="m-dots"></span><span class="m-price">₹100</span></div>
+                    </div>
+                </div>
+
+                <!-- Right Column -->
+                <div>
+                    <!-- Pizza & Pasta -->
+                    <div class="menu-category">
+                        <h3>Pizza & Pasta</h3>
+                        <div class="menu-item"><span class="m-name">Veggie Paradise Pizza</span><span class="m-dots"></span><span class="m-price">₹140</span></div>
+                        <div class="menu-item"><span class="m-name">Cheese and Corn Pizza</span><span class="m-dots"></span><span class="m-price">₹150</span></div>
+                        <div class="menu-item"><span class="m-name">Tandoori Paneer Pizza</span><span class="m-dots"></span><span class="m-price">₹175</span></div>
+                        <div class="menu-item"><span class="m-name">Chicken Pizza</span><span class="m-dots"></span><span class="m-price">₹170</span></div>
+                        <div class="menu-item"><span class="m-name">Red Sauce Pasta</span><span class="m-dots"></span><span class="m-price">₹100</span></div>
+                        <span class="m-desc">Available with chicken addition (+₹20)</span>
+                        <div class="menu-item"><span class="m-name">White Sauce Pasta</span><span class="m-dots"></span><span class="m-price">₹100</span></div>
+                        <span class="m-desc">Available with chicken addition (+₹20)</span>
+                    </div>
+
+                    <!-- Beverages -->
+                    <div class="menu-category">
+                        <h3>Beverages & Mocktails</h3>
+                        <div class="menu-item"><span class="m-name">Kulhad Chai</span><span class="m-dots"></span><span class="m-price">₹15</span></div>
+                        <div class="menu-item"><span class="m-name">Hot Chocolate</span><span class="m-dots"></span><span class="m-price">₹40</span></div>
+                        <div class="menu-item"><span class="m-name">Classic Cold Coffee</span><span class="m-dots"></span><span class="m-price">₹65</span></div>
+                        <div class="menu-item"><span class="m-name">Oreo Cold Coffee</span><span class="m-dots"></span><span class="m-price">₹85</span></div>
+                        <div class="menu-item"><span class="m-name">Kit-Kat Cold Coffee</span><span class="m-dots"></span><span class="m-price">₹95</span></div>
+                        <span class="m-desc">Blended to a thick, velvety perfection.</span>
+                        <div class="menu-item"><span class="m-name">Virgin Mojito</span><span class="m-dots"></span><span class="m-price">₹65</span></div>
+                        <div class="menu-item"><span class="m-name">Blue Lagoon</span><span class="m-dots"></span><span class="m-price">₹65</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Visual Atmosphere -->
+    <section id="gallery">
+        <div class="section-header">
+            <p>The Aesthetics</p>
+            <h2>Atmosphere</h2>
+            <div class="divider"></div>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img loading="lazy" src="https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcRefj9_C-gRA-rN_Fw1VXrPN1c55IwCVOeW-QBDr6ExH7bsQ1fAdH_yjJfD_viSkZ4Sv_7w6QQrY3HTUsA" alt="Interior">
+            </div>
+            <div class="gallery-item">
+                <img loading="lazy" src="https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcQ-_QllTcHDnp6hneKbcijIWCjnkxtG_qWfaGkpqsPdoS6tN3CRfiHAgIcq9VKd7e7yBCohDnJVWYJ8OuA" alt="Latte Art">
+            </div>
+            <div class="gallery-item">
+                <img loading="lazy" src="https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcSi7TsZYrFp1nKQRCa3OtMgVireQeBiuKBQXMQlFqGzLzlvswa5j7J8mmdodDcNYN35npJRwNNw8zLhJx0" alt="Coffee Beans">
+            </div>
+        </div>
+    </section>
+
+    <!-- Visit & Information -->
+    <section id="visit">
+        <div class="section-header" style="margin-bottom: 2rem;">
+            <p>Join Us</p>
+            <h2 class="serif">Experience the Night</h2>
+            <div class="divider"></div>
+        </div>
+        <div class="visit-details">
+            <h4 class="serif">Location</h4>
+            <p>Infront of Bajaj Showroom, Mallick Complex,<br>Lane No. 2, Jagamara, Bhubaneswar, Odisha 751020</p>
+            
+            <h4 class="serif">Hours</h4>
+            <p>We are open 24 hours a day, 7 days a week.</p>
+            
+            <h4 class="serif">Contact & Orders</h4>
+            <p>Call us at +91 70086 83223</p>
+            <p><a href="https://wa.me/917008683223" target="_blank" rel="noopener noreferrer">Connect with us on WhatsApp to place an order.</a></p>
+        </div>
+        
+        <div style="max-width: 800px; margin: 0 auto; border: 1px solid rgba(197, 168, 128, 0.3); padding: 5px; background: rgba(0,0,0,0.5);">
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14972.19326466249!2d85.7865!3d20.2586!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjDCsDE1JzMwLjkiTiA4NcKwNDcnMTEuNCJF!5e0!3m2!1sen!2sin!4v1688000000000!5m2!1sen!2sin" 
+                width="100%" 
+                height="400" 
+                style="border:0; filter: grayscale(100%) invert(90%) contrast(1.2);" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2025 24*7 Cafe (Scooter Wala Cafe) by BK Group. All rights reserved.</p>
+    </footer>
+
+    <script>
+        const navToggle = document.querySelector('.nav-toggle');
+        const navLinks = document.querySelector('.nav-links');
+        const nav = document.querySelector('nav');
+
+        navToggle?.addEventListener('click', () => {
+            const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+            navToggle.setAttribute('aria-expanded', String(!expanded));
+            navLinks.classList.toggle('active');
+        });
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>
